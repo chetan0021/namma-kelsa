@@ -1,0 +1,49 @@
+# Supabase local development configuration
+# Reference: https://supabase.com/docs/guides/cli/config
+
+[api]
+port = 54321
+schemas = ["public", "storage", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[studio]
+port = 54323
+
+[inbucket]
+port = 54324
+smtp_port = 54325
+pop3_port = 54326
+
+[storage]
+enabled = true
+
+# profile-photos bucket
+# - Public bucket: CDN URLs are accessible without authentication
+# - Max file size: 5 MB (5,242,880 bytes)
+# - Allowed MIME types: image/jpeg, image/png
+# - RLS policies:
+#     storage_upload_own  — authenticated users may upload to their own folder only
+#     storage_read_public — anyone may read (SELECT) objects in this bucket
+[[storage.buckets]]
+name            = "profile-photos"
+public          = true
+file_size_limit = "5MiB"
+allowed_mime_types = ["image/jpeg", "image/png"]
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["https://localhost:3000"]
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false
